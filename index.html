@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Test – Le cousin de Crabtree</title>
+  <style>
+    :root { --bg:#0f172a; --card:#111827; --ink:#e5e7eb; --muted:#9ca3af; --accent:#22d3ee; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji"; background: linear-gradient(160deg,#0b1220,#0f172a 40%,#0b1220); color:var(--ink); }
+    .wrap { max-width: 880px; margin: 32px auto; padding: 16px; }
+    .card { background: var(--card); border: 1px solid #1f2937; border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    h1 { margin: 0 0 4px; font-size: clamp(22px, 3.2vw, 34px); }
+    p.lead { margin: 0 0 18px; color: var(--muted); }
+    fieldset { border: 1px solid #263142; border-radius: 14px; padding: 14px; margin: 14px 0 18px; }
+    legend { padding: 0 8px; color: #cbd5e1; font-weight: 600; }
+    .q { margin: 8px 0; }
+    label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; }
+    input[type="radio"] { margin-top: 3px; }
+    label:hover { border-color: #334155; background: #0b1220; }
+    .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    button { border: 0; padding: 12px 16px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .primary { background: var(--accent); color: #06232b; }
+    .ghost { background: transparent; color: var(--ink); border: 1px solid #334155; }
+    .result { margin-top: 18px; padding: 16px; border-radius: 14px; border: 1px dashed #334155; background: #0b1220; display:none; }
+    .badge { display:inline-block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; background:#0e7490; color:#e0f2fe; }
+    .footer { margin-top: 18px; color: var(--muted); font-size: 12px; text-align:center; }
+    a { color: #67e8f9; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>🛠️ Test – Es-tu le cousin de Crabtree&nbsp;?</h1>
+      <p class="lead">5 petites questions sur la vie de ton cousin (genou inclus). 3 minutes max, promesse d’ouvrier.</p>
+
+      <form id="quiz">
+        <!-- 1 -->
+        <fieldset>
+          <legend>1) Son fameux ponton, il en dit quoi&nbsp;?</legend>
+          <div class="q">
+            <label><input type="radio" name="q1" value="A"> « Il n’a juste pas encore trouvé <em>le bon</em> acheteur. »</label>
+            <label><input type="radio" name="q1" value="B"> « Ça me fait une terrasse flottante. »</label>
+            <label><input type="radio" name="q1" value="C"> « Je le brûle pis j’appelle ça un accident. »</label>
+          </div>
+        </fieldset>
+
+        <!-- 2 -->
+        <fieldset>
+          <legend>2) Son genou, rendu quoi&nbsp;?</legend>
+          <div class="q">
+            <label><input type="radio" name="q2" value="A"> Un baromètre plus fiable que MétéoMédia.</label>
+            <label><input type="radio" name="q2" value="B"> Un passe-droit pour skipper les marches à l’école.</label>
+            <label><input type="radio" name="q2" value="C"> Un sujet aussi fréquent que le prix du gaz.</label>
+          </div>
+        </fieldset>
+
+        <!-- 3 -->
+        <fieldset>
+          <legend>3) La roulotte avec le dégât d’eau, c’est…</legend>
+          <div class="q">
+            <label><input type="radio" name="q3" value="A"> Un projet de réno éternel (comme peindre le pont Champlain).</label>
+            <label><input type="radio" name="q3" value="B"> Une remise pour stocker d’autres problèmes.</label>
+            <label><input type="radio" name="q3" value="C"> Un spa pour grenouilles, collection printemps.</label>
+          </div>
+        </fieldset>
+
+        <!-- 4 -->
+        <fieldset>
+          <legend>4) Au travail, il se voit comme…</legend>
+          <div class="q">
+            <label><input type="radio" name="q4" value="A"> « Le gars qui fait ce qu’il faut, même quand ça fait mal. »</label>
+            <label><input type="radio" name="q4" value="B"> « Athlète de la pelle & du ruban à mesurer. »</label>
+            <label><input type="radio" name="q4" value="C"> « Survivant du chantier & des lunchs au baloney. »</label>
+          </div>
+        </fieldset>
+
+        <!-- 5 -->
+        <fieldset>
+          <legend>5) S’il gagnait à la loterie demain…</legend>
+          <div class="q">
+            <label><input type="radio" name="q5" value="A"> Ponton neuf — juste pour mieux le revendre.</label>
+            <label><input type="radio" name="q5" value="B"> Plancher chauffant dans la roulotte (pour le gag).</label>
+            <label><input type="radio" name="q5" value="C"> Voyage… puis retour: « la construction paye mieux que le sable ». </label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="primary">Voir le résultat</button>
+          <button type="button" id="resetBtn" class="ghost">Réinitialiser</button>
+        </div>
+      </form>
+
+      <div id="result" class="result"></div>
+      <div class="footer">Fait avec ❤️ à Crabtree. Modifie les questions dans <code>index.html</code> au besoin.</div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('quiz');
+    const resultBox = document.getElementById('result');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function computeResult(answers) {
+      // Compte A/B/C
+      const tally = { A:0, B:0, C:0 };
+      answers.forEach(v => tally[v]++);
+      const top = Object.entries(tally).sort((a,b) => b[1]-a[1])[0][0];
+
+      // Messages
+      const summary = {
+        A: {
+          title: "Profil: Optimiste pragmatique",
+          text: "Il garde la tête froide, bricole des plans réalistes et croit encore que le bon acheteur existe. Genou magané, morale intacte."
+        },
+        B: {
+          title: "Profil: Brico-champion zen",
+          text: "Transforme les pépins en installations ‘temporaires’ (qui durent). Humour sec, patience d’acier, ruban à mesurer dans l’âme."
+        },
+        C: {
+          title: "Profil: Roi de la patente",
+          text: "Solutions musclées, sens de la répartie et légende locale du chantier. Quand ça casse, ça devient une anecdote."
+        }
+      };
+      const s = summary[top];
+
+      // Petit clin d’œil personnalisé selon combinaisons
+      const notes = [];
+      if (tally.A >= 3) notes.push("Le ponton va partir — un mardi pluvieux, évidemment.");
+      if (tally.B >= 3) notes.push("La roulotte finira musée des travaux ‘quasi finis’. Billets en prévente.");
+      if (tally.C >= 3) notes.push("Le genou annonce 40% de chance de chialage, 60% de punchlines.");
+
+      return `
+        <span class="badge">Résultat</span>
+        <h2 style="margin:.4rem 0 0">${s.title}</h2>
+        <p style="margin:.25rem 0 .5rem;color:#cbd5e1">${s.text}</p>
+        <ul style="margin:.2rem 0 .2rem 1rem;${notes.length? "":"display:none"}">
+          ${notes.map(n=>`<li>${n}</li>`).join("")}
+        </ul>
+        <p style="color:#94a3b8;margin-top:.5rem">Score A:${tally.A} • B:${tally.B} • C:${tally.C}</p>
+      `;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const answers = [];
+      for (let i=1; i<=5; i++) {
+        const v = data.get('q'+i);
+        if (!v) {
+          resultBox.style.display = 'block';
+          resultBox.innerHTML = `<span class="badge">Oups</span>
+            <p style="margin:.4rem 0 0">Réponds à toutes les questions avant de voir le verdict. Ton cousin a déjà assez de suspense avec son ponton.</p>`;
+          return;
+        }
+        answers.push(v);
+      }
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = computeResult(answers);
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      resultBox.style.display = 'none';
+      resultBox.innerHTML = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
